@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="Ian_Kellenberger_MAUI_BMI.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="BMI Calculator"
+                   FontSize="28"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <!-- Gender Selection -->
+            <Label Text="Select Gender"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="40">
+
+                <Frame x:Name="MaleFrame"
+                       BorderColor="Transparent"
+                       Padding="5">
+                    <Image Source="male.png"
+                           WidthRequest="100">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMaleTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+
+                <Frame x:Name="FemaleFrame"
+                       BorderColor="Transparent"
+                       Padding="5">
+                    <Image Source="female.png"
+                           WidthRequest="100">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFemaleTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+
+            </HorizontalStackLayout>
+
+            <!-- Weight -->
+            <Label Text="Weight (lbs)"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="WeightLabel"
+                   Text="90 lbs"/>
+
+            <Slider x:Name="WeightSlider"
+                    Minimum="0"
+                    Maximum="300"
+                    Value="90"
+                    ValueChanged="OnSliderChanged"/>
+
+            <!-- Height -->
+            <Label Text="Height (inches)"
+                   FontAttributes="Bold"/>
+
+            <Label x:Name="HeightLabel"
+                   Text="50 in"/>
+
+            <Slider x:Name="HeightSlider"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="50"
+                    ValueChanged="OnSliderChanged"/>
+
+            <!-- Button -->
+            <Button Text="Calculate BMI"
+                    FontAttributes="Bold"
+                    Clicked="OnCalculateClicked"/>
+
+            <!-- Results -->
+            <Label x:Name="BmiResultLabel"
+                   FontSize="20"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="StatusLabel"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="RecommendationLabel"
+                   FontSize="16"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
